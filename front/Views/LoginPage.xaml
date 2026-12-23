@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="front.Views.LoginPage"
+             Title="Вход"
+             BackgroundColor="{StaticResource Bg}">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16" VerticalOptions="Center">
+
+            <Label Text="Моя запись" FontSize="40"
+                   HorizontalOptions="Center"
+                   TextColor="{StaticResource Primary}" />
+            <Label Text="на прием к врачу"
+                   FontSize="16" TextColor="#777"
+                   HorizontalOptions="Center" Margin="0,0,0,24" />
+
+            <Label Text="Логин" Style="{StaticResource FieldLabel}" />
+            <Entry x:Name="LoginEntry" Placeholder="Введите логин" />
+
+            <Label Text="Пароль" Style="{StaticResource FieldLabel}" />
+            <Entry x:Name="PasswordEntry" Placeholder="Введите пароль" IsPassword="True" />
+
+            <Button x:Name="LoginButton" Text="Войти"
+                    Style="{StaticResource PrimaryButton}"
+                    Clicked="OnLoginClicked" Margin="0,12,0,0" />
+
+            <Button Text="Регистрация"
+                    Style="{StaticResource SecondaryButton}"
+                    Clicked="OnRegisterClicked" />
+
+            <ActivityIndicator x:Name="Busy" IsRunning="False" IsVisible="False"
+                               Color="{StaticResource Primary}" />
+
+            <Label x:Name="ErrorLabel" TextColor="{StaticResource Danger}"
+                   HorizontalOptions="Center" IsVisible="False" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

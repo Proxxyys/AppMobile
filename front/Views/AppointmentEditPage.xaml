@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="front.Views.AppointmentEditPage"
+             Title="Запись на прием"
+             BackgroundColor="{StaticResource Bg}">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="12">
+
+            <Label x:Name="HeaderLabel" Text="Новая запись"
+                   Style="{StaticResource TitleLabel}" Margin="0,0,0,12" />
+
+            <Label Text="Врач *" Style="{StaticResource FieldLabel}" />
+            <Picker TextColor="#222" TitleColor="#777" x:Name="DoctorPicker" Title="Выберите врача"
+                BackgroundColor="White" HeightRequest="48"
+                ItemDisplayBinding="{Binding FullName}" />
+
+            <Label Text="Дата приема *" Style="{StaticResource FieldLabel}" />
+            <DatePicker TextColor="#222" x:Name="DatePickerControl" Format="dd.MM.yyyy"
+                        BackgroundColor="White" HeightRequest="48" />
+
+            <Label Text="Время *" Style="{StaticResource FieldLabel}" />
+            <TimePicker TextColor="#222" x:Name="TimePickerControl" Format="HH:mm"
+                        BackgroundColor="White" HeightRequest="48" />
+
+            <Label Text="Поликлиника *" Style="{StaticResource FieldLabel}" />
+
+            <Border Stroke="#DDD"
+        StrokeThickness="1"
+        BackgroundColor="White"
+        Padding="12">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10" />
+                </Border.StrokeShape>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="4">
+                    <Label Grid.Row="0" Grid.Column="0"
+               x:Name="ClinicNameLabel"
+               Text="Не выбрана"
+               FontSize="14"
+               TextColor="#333"
+               LineBreakMode="TailTruncation" />
+                    <Label Grid.Row="1" Grid.Column="0"
+               x:Name="ClinicAddressLabel"
+               Text=""
+               FontSize="12"
+               TextColor="#777"
+               LineBreakMode="TailTruncation" />
+
+                    <Button Grid.Row="0" Grid.Column="1" Grid.RowSpan="2"
+                Text="🗺 Выбрать"
+                FontSize="13"
+                Padding="12,0"
+                HeightRequest="40"
+                BackgroundColor="#EAF3FF"
+                TextColor="{StaticResource Primary}"
+                CornerRadius="8"
+                Clicked="OnPickClinicClicked" />
+                </Grid>
+            </Border>
+
+            <Label Text="Жалобы / комментарий" Style="{StaticResource FieldLabel}" />
+            <Editor x:Name="ComplaintEditor" Placeholder="Опишите симптомы..."
+                    HeightRequest="100" AutoSize="TextChanges" />
+
+            <Label Text="Статус" Style="{StaticResource FieldLabel}" />
+            <Picker TextColor="#222" TitleColor="#777" x:Name="StatusPicker" BackgroundColor="White" HeightRequest="48">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Запланирован</x:String>
+                        <x:String>Завершен</x:String>
+                        <x:String>Отменен</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+                <Picker.SelectedIndex>0</Picker.SelectedIndex>
+            </Picker>
+
+            <Button x:Name="SaveButton" Text="Сохранить"
+                    Style="{StaticResource PrimaryButton}"
+                    Clicked="OnSaveClicked" Margin="0,16,0,0" />
+
+            <Button Text="Отмена"
+                    Style="{StaticResource SecondaryButton}"
+                    Clicked="OnCancelClicked" />
+
+            <Label x:Name="ErrorLabel" TextColor="{StaticResource Danger}"
+                   HorizontalOptions="Center" IsVisible="False" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

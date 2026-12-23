@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="front.Views.RegisterPage"
+             Title="Регистрация"
+             BackgroundColor="{StaticResource Bg}">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="12">
+
+            <Label Text="Создание аккаунта" Style="{StaticResource TitleLabel}"
+                   Margin="0,0,0,12" />
+
+            <Label Text="Логин *" Style="{StaticResource FieldLabel}" />
+            <Entry x:Name="LoginEntry" Placeholder="Придумайте логин" />
+
+            <Label Text="Пароль *" Style="{StaticResource FieldLabel}" />
+            <Entry x:Name="PasswordEntry" Placeholder="Пароль" IsPassword="True" />
+
+            <Label Text="Повторите пароль *" Style="{StaticResource FieldLabel}" />
+            <Entry x:Name="ConfirmEntry" Placeholder="Повторите пароль" IsPassword="True" />
+
+            <Label Text="ФИО *" Style="{StaticResource FieldLabel}" />
+            <Entry x:Name="FullNameEntry" Placeholder="Иванов Иван Иванович" />
+
+            <Label Text="Телефон" Style="{StaticResource FieldLabel}" />
+            <Entry x:Name="PhoneEntry" Placeholder="+7 900 000-00-00" Keyboard="Telephone" />
+
+            <Label Text="Email" Style="{StaticResource FieldLabel}" />
+            <Entry x:Name="EmailEntry" Placeholder="mail@example.com" Keyboard="Email" />
+
+            <Button x:Name="RegisterButton" Text="Зарегистрироваться"
+                    Style="{StaticResource PrimaryButton}"
+                    Clicked="OnRegisterClicked" Margin="0,16,0,0" />
+
+            <Button Text="Назад"
+                    Style="{StaticResource SecondaryButton}"
+                    Clicked="OnBackClicked" />
+
+            <Label x:Name="ErrorLabel" TextColor="{StaticResource Danger}"
+                   HorizontalOptions="Center" IsVisible="False" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

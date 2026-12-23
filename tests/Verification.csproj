@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="sqlite-net-pcl" Version="1.11.285" />
+    <PackageReference Include="PDFsharp" Version="6.2.4" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.14" />
+    <Compile Include="../front/Models/*.cs" />
+    <Compile Include="../front/PasswordService.cs" />
+    <Compile Include="../front/AppointmentRules.cs" />
+    <Compile Include="../front/DatabaseService.cs" />
+    <Compile Include="../front/SeedData.cs" />
+    <Compile Include="../front/AppointmentPdfWriter.cs" />
+    <EmbeddedResource Include="../front/Resources/Fonts/OpenSans-Regular.ttf" LogicalName="front.PdfFonts.Regular" />
+    <EmbeddedResource Include="../front/Resources/Fonts/OpenSans-Semibold.ttf" LogicalName="front.PdfFonts.Bold" />
+  </ItemGroup>
+</Project>

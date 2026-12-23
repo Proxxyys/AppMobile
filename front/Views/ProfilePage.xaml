@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="front.Views.ProfilePage"
+             Title="Личный кабинет"
+             BackgroundColor="{StaticResource Bg}">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="12">
+
+            <Frame BackgroundColor="{StaticResource Primary}"
+                   CornerRadius="16" Padding="20" BorderColor="Transparent">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="👤" FontSize="42"
+                           HorizontalOptions="Center" TextColor="White" />
+                    <Label x:Name="NameLabel" FontSize="20" FontAttributes="Bold"
+                           HorizontalOptions="Center" TextColor="White" />
+                    <Label x:Name="LoginLabel" FontSize="13"
+                           HorizontalOptions="Center" TextColor="#DDEEFF" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label Text="Личные данные" Style="{StaticResource TitleLabel}"
+                   FontSize="20" Margin="0,12,0,0" />
+
+            <Label Text="ФИО" Style="{StaticResource FieldLabel}" />
+            <Entry x:Name="FullNameEntry" />
+
+            <Label Text="Телефон" Style="{StaticResource FieldLabel}" />
+            <Entry x:Name="PhoneEntry" Keyboard="Telephone" />
+
+            <Label Text="Email" Style="{StaticResource FieldLabel}" />
+            <Entry x:Name="EmailEntry" Keyboard="Email" />
+
+            <Label Text="Новый пароль (необязательно)" Style="{StaticResource FieldLabel}" />
+            <Entry x:Name="PasswordEntry" IsPassword="True" Placeholder="Оставьте пустым" />
+
+            <Button x:Name="SaveButton" Text="Сохранить изменения"
+                    Style="{StaticResource PrimaryButton}"
+                    Clicked="OnSaveClicked" Margin="0,16,0,0" />
+
+            <Button Text="Назад"
+                    Style="{StaticResource SecondaryButton}"
+                    Clicked="OnBackClicked" />
+
+            <Label x:Name="StatusLabel" TextColor="{StaticResource Success}"
+                   HorizontalOptions="Center" IsVisible="False" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

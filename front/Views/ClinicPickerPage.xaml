@@ -1,0 +1,64 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="front.Views.ClinicPickerPage"
+             Title="Выбор поликлиники"
+             BackgroundColor="{StaticResource Bg}">
+
+    <Grid RowDefinitions="Auto,*,Auto,Auto" Padding="12" RowSpacing="10">
+
+        <Label Grid.Row="0"
+               Text="Нажмите на маркер, чтобы выбрать поликлинику"
+               FontSize="14"
+               TextColor="#555"
+               HorizontalOptions="Center" />
+
+        <Border Grid.Row="1"
+                Stroke="{StaticResource Primary}"
+                StrokeThickness="1"
+                BackgroundColor="White">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="12" />
+            </Border.StrokeShape>
+
+            <Grid>
+                <WebView x:Name="MapWebView" />
+                <Label x:Name="NoClinicsLabel"
+                       Text="Поликлиники не найдены"
+                       FontSize="16"
+                       TextColor="#777"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       IsVisible="False" />
+            </Grid>
+        </Border>
+
+        <Frame Grid.Row="2"
+               BackgroundColor="White"
+               BorderColor="Transparent"
+               CornerRadius="10"
+               Padding="12"
+               IsVisible="False"
+               x:Name="SelectionFrame">
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Выбрано:"
+                       FontSize="12" TextColor="#777" />
+                <Label x:Name="SelectedClinicLabel"
+                       FontSize="15" FontAttributes="Bold"
+                       TextColor="{StaticResource PrimaryDark}" />
+                <Label x:Name="SelectedAddressLabel"
+                       FontSize="13" TextColor="#555" />
+            </VerticalStackLayout>
+        </Frame>
+
+        <VerticalStackLayout Grid.Row="3" Spacing="8">
+            <Button x:Name="ConfirmButton"
+                    Text="Подтвердить выбор"
+                    Style="{StaticResource PrimaryButton}"
+                    IsEnabled="False"
+                    Clicked="OnConfirmClicked" />
+            <Button Text="Отмена"
+                    Style="{StaticResource SecondaryButton}"
+                    Clicked="OnCancelClicked" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

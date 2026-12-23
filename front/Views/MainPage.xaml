@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="front.Views.MainPage"
+             Title="Мои записи"
+             BackgroundColor="{StaticResource Bg}">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="16" RowSpacing="12">
+
+        <Frame Grid.Row="0" BackgroundColor="White" BorderColor="Transparent"
+               CornerRadius="12" Padding="16">
+            <Grid ColumnDefinitions="*,Auto">
+                <VerticalStackLayout>
+                    <Label x:Name="HelloLabel" FontSize="18" FontAttributes="Bold" />
+                    <Label x:Name="SubLabel" FontSize="13" TextColor="#777" />
+                </VerticalStackLayout>
+                <Button Grid.Column="1" Text="👤" FontSize="22"
+                        BackgroundColor="Transparent" Clicked="OnProfileClicked" />
+            </Grid>
+        </Frame>
+
+        <Button Grid.Row="1" Text="+ Новая запись"
+                Style="{StaticResource PrimaryButton}"
+                Clicked="OnAddClicked" />
+
+        <RefreshView Grid.Row="2" x:Name="Refresh" Refreshing="OnRefreshing">
+            <CollectionView x:Name="AppointmentsView" SelectionMode="None">
+
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Padding="24" VerticalOptions="Center">
+                        <Label Text="📅" FontSize="50" HorizontalOptions="Center" />
+                        <Label Text="Пока нет записей" HorizontalOptions="Center"
+                               TextColor="#999" FontSize="16" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="0,0,0,10" Padding="14" BackgroundColor="White"
+                               BorderColor="Transparent" CornerRadius="12">
+
+                            <Grid ColumnDefinitions="*,Auto"
+                                  RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                                  RowSpacing="4">
+
+                                <Label Grid.Row="0" Grid.Column="0"
+                                       Text="{Binding DoctorName}" FontSize="16"
+                                       FontAttributes="Bold" TextColor="#1B4F72" />
+                                <Label Grid.Row="0" Grid.Column="1"
+                                       Text="{Binding Status}" FontSize="12"
+                                       TextColor="{StaticResource Success}" />
+
+                                <Label Grid.Row="1" Grid.ColumnSpan="2"
+                                       Text="{Binding Specialty}" FontSize="13" TextColor="#666" />
+
+                                <Label Grid.Row="2" Grid.ColumnSpan="2"
+                                       FontSize="13" TextColor="#333">
+                                    <Label.Text>
+                                        <MultiBinding StringFormat="🗓 {0:dd.MM.yyyy}  ⏰ {1:hh\:mm}">
+                                            <Binding Path="Date" />
+                                            <Binding Path="Time" />
+                                        </MultiBinding>
+                                    </Label.Text>
+                                </Label>
+
+                                <Label Grid.Row="3" Grid.ColumnSpan="2"
+                                       FontSize="12" TextColor="#555"
+                                       LineBreakMode="TailTruncation">
+                                    <Label.Text>
+                                        <MultiBinding StringFormat="🏥 {0} ({1})">
+                                            <Binding Path="ClinicName" />
+                                            <Binding Path="ClinicAddress" />
+                                        </MultiBinding>
+                                    </Label.Text>
+                                </Label>
+
+                                <Label Grid.Row="4" Grid.ColumnSpan="2"
+                                       Text="{Binding Complaint}" FontSize="12"
+                                       TextColor="#777" MaxLines="2" />
+
+                                <VerticalStackLayout Grid.Row="5" Grid.ColumnSpan="2"
+                                                     Spacing="5" Margin="0,6,0,6">
+                                    <Label Text="{Binding TimeRemainingText}" FontSize="12"
+                                           TextColor="#555" />
+                                    <ProgressBar Progress="{Binding StartProgress}"
+                                                 ProgressColor="{StaticResource Primary}"
+                                                 BackgroundColor="#EAF3FF"
+                                                 HeightRequest="6"
+                                                 HorizontalOptions="Fill" />
+                                </VerticalStackLayout>
+
+                                <HorizontalStackLayout Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2"
+                                                       HorizontalOptions="End" Spacing="6">
+                                    <Button Text="PDF" FontSize="12"
+                                            WidthRequest="48" HeightRequest="40" Padding="0"
+                                            BackgroundColor="#EAF3FF"
+                                            TextColor="{StaticResource Primary}"
+                                            CornerRadius="8"
+                                            Clicked="OnExportPdfClicked"
+                                            CommandParameter="{Binding .}" />
+                                    <Button Text="✏" FontSize="16"
+                                            WidthRequest="40" HeightRequest="40" Padding="0"
+                                            BackgroundColor="#EAF3FF"
+                                            TextColor="{StaticResource Primary}"
+                                            CornerRadius="8"
+                                            Clicked="OnEditClicked"
+                                            CommandParameter="{Binding .}" />
+                                    <Button Text="🗑" FontSize="16"
+                                            WidthRequest="40" HeightRequest="40" Padding="0"
+                                            BackgroundColor="#FFEAEA"
+                                            TextColor="{StaticResource Danger}"
+                                            CornerRadius="8"
+                                            Clicked="OnDeleteClicked"
+                                            CommandParameter="{Binding .}" />
+                                </HorizontalStackLayout>
+
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <Button Grid.Row="3" Text="Выйти"
+                Style="{StaticResource SecondaryButton}"
+                Clicked="OnLogoutClicked" />
+    </Grid>
+</ContentPage>
